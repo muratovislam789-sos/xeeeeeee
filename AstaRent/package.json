@@ -1,0 +1,10 @@
+{
+  "name": "astarent-local",
+  "private": true,
+  "scripts": {
+    "setup": "npm --prefix astarent-backend ci && npm --prefix astarent-frontend ci",
+    "migrate": "node dev.cjs migrate",
+    "dev:backend": "node dev.cjs backend",
+    "dev": "node dev.cjs"
+  }
+}

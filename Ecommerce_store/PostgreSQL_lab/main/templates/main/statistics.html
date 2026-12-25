@@ -1,0 +1,56 @@
+{% extends "main/base.html" %}
+
+{% block title %}Статистика магазина{% endblock %}
+
+{% block content %}
+<div class="statistics-page">
+    <h1>Статистика магазина</h1>
+    <div class="statistics-grid">
+        <div class="statistics-card"><span>Категорий</span><strong>{{ category_count }}</strong></div>
+        <div class="statistics-card"><span>Товаров</span><strong>{{ stats.total }}</strong></div>
+        <div class="statistics-card"><span>Заказов</span><strong>{{ order_count }}</strong></div>
+        <div class="statistics-card"><span>Товаров дороже 50 000 ₽</span><strong>{{ expensive_count }}</strong></div>
+        <div class="statistics-card"><span>Минимальная цена</span><strong>{% if stats.cheapest != None %}{{ stats.cheapest|floatformat:2 }} ₽{% else %}—{% endif %}</strong></div>
+        <div class="statistics-card"><span>Средняя цена</span><strong>{% if stats.average != None %}{{ stats.average|floatformat:2 }} ₽{% else %}—{% endif %}</strong></div>
+        <div class="statistics-card"><span>Максимальная цена</span><strong>{% if stats.highest != None %}{{ stats.highest|floatformat:2 }} ₽{% else %}—{% endif %}</strong></div>
+        <div class="statistics-card"><span>Сумма завершённых заказов</span><strong>{{ sales.total|floatformat:2 }} ₽</strong></div>
+    </div>
+
+    <section class="statistics-section">
+        <h2>Показатели категорий</h2>
+        <table class="statistics-table">
+            <thead><tr><th>Категория</th><th>Товаров</th><th>Минимум</th><th>Средняя цена</th><th>Максимум</th></tr></thead>
+            <tbody>
+                {% for category in categories %}
+                    <tr>
+                        <td>{{ category.get_name_display }}</td>
+                        <td>{{ category.product_count }}</td>
+                        <td>{% if category.cheapest != None %}{{ category.cheapest|floatformat:2 }} ₽{% else %}—{% endif %}</td>
+                        <td>{% if category.average_price != None %}{{ category.average_price|floatformat:2 }} ₽{% else %}—{% endif %}</td>
+                        <td>{% if category.highest != None %}{{ category.highest|floatformat:2 }} ₽{% else %}—{% endif %}</td>
+                    </tr>
+                {% empty %}<tr><td colspan="5">Категорий пока нет</td></tr>{% endfor %}
+            </tbody>
+        </table>
+    </section>
+
+    <section class="statistics-section">
+        <h2>Заказы по статусам</h2>
+        <table class="statistics-table">
+            <thead><tr><th>Статус</th><th>Заказов</th></tr></thead>
+            <tbody>
+                {% for row in statuses %}<tr><td>{{ row.label }}</td><td>{{ row.total }}</td></tr>
+                {% empty %}<tr><td colspan="2">Заказов пока нет</td></tr>{% endfor %}
+            </tbody>
+        </table>
+    </section>
+
+    <section class="statistics-section">
+        <h2>Топ-5 товаров по продажам</h2>
+        <ol class="statistics-top">
+            {% for item in popular %}<li>{{ item.product__name }} — {{ item.total_sold }} шт.</li>
+            {% empty %}<li>Завершённых продаж пока нет</li>{% endfor %}
+        </ol>
+    </section>
+</div>
+{% endblock %}

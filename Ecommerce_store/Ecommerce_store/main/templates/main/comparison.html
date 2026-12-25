@@ -1,0 +1,48 @@
+{% extends "main/base.html" %}
+
+{% block title %}Сравнение товаров{% endblock %}
+
+{% block content %}
+<section class="comparison-page">
+    <h1>Сравнение товаров</h1>
+    {% if products %}
+        <div class="comparison-table-wrap">
+            <table class="comparison-table">
+                <thead>
+                    <tr>
+                        <th scope="col">Характеристика</th>
+                        {% for product in products %}
+                            <th scope="col">{{ product.name }}</th>
+                        {% endfor %}
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><th scope="row">Название</th>{% for product in products %}<td>{{ product.name }}</td>{% endfor %}</tr>
+                    <tr><th scope="row">Категория</th>{% for product in products %}<td>{{ product.category.get_name_display }}</td>{% endfor %}</tr>
+                    <tr><th scope="row">Цена</th>{% for product in products %}<td>{{ product.price }} руб.</td>{% endfor %}</tr>
+                    <tr><th scope="row">Описание</th>{% for product in products %}<td>{{ product.description|default:"Описание не указано"|linebreaksbr }}</td>{% endfor %}</tr>
+                    <tr>
+                        <th scope="row">Действие</th>
+                        {% for product in products %}
+                            <td>
+                                <form action="{% url 'remove_from_comparison' product.id %}" method="post">
+                                    {% csrf_token %}
+                                    <button type="submit" class="remove-comparison">Убрать</button>
+                                </form>
+                            </td>
+                        {% endfor %}
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        {% if products|length == 1 %}
+            <p class="choose-second"><a href="{% url 'main' %}">Выбрать второй товар</a></p>
+        {% endif %}
+    {% else %}
+        <div class="empty-comparison">
+            <p>Пока нечего сравнивать</p>
+            <a href="{% url 'main' %}">Перейти в каталог</a>
+        </div>
+    {% endif %}
+</section>
+{% endblock %}

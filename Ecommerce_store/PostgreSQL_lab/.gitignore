@@ -1,0 +1,8 @@
+.env
+data.json
+*.sqlite3
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.postgres_admin_password
